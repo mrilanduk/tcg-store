@@ -1,0 +1,498 @@
+{% comment %} Product Template Section {% endcomment %}
+
+<style>
+  .product-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* Image Gallery */
+  .product-gallery {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .product-gallery__main {
+    aspect-ratio: 3 / 4;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 2rem;
+    cursor: zoom-in;
+  }
+
+  .product-gallery__thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .product-gallery__thumb {
+    width: 70px;
+    height: 90px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color var(--transition);
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .product-gallery__thumb.is-active,
+  .product-gallery__thumb:hover {
+    border-color: var(--color-secondary);
+  }
+
+  .product-gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.25rem;
+  }
+
+  /* Product Info */
+  .product-info__tcg {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-info__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-info__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .product-info__set {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+  }
+
+  .product-info__rarity {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    background: var(--color-bg);
+    border-radius: 4px;
+  }
+
+  .product-info__pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .product-info__price {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  .product-info__compare {
+    font-size: 1.1rem;
+    text-decoration: line-through;
+    color: var(--color-text-light);
+  }
+
+  .product-info__save {
+    background: var(--color-secondary);
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Variants */
+  .product-variants {
+    margin-bottom: 1.5rem;
+  }
+
+  .variant-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .variant-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .variant-option {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .variant-option:hover,
+  .variant-option.is-selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .variant-option.is-unavailable {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  /* Add to Cart */
+  .product-form__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .quantity-selector button {
+    width: 40px;
+    height: 48px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: var(--color-bg);
+    transition: background var(--transition);
+  }
+
+  .quantity-selector button:hover {
+    background: #e9ecef;
+  }
+
+  .quantity-selector input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+  }
+
+  /* Product Details Tabs */
+  .product-tabs {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-tabs__nav {
+    display: flex;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .product-tabs__btn {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition);
+  }
+
+  .product-tabs__btn:hover,
+  .product-tabs__btn.is-active {
+    color: var(--color-text);
+    border-bottom-color: var(--color-secondary);
+  }
+
+  .product-tabs__content {
+    padding: 1.5rem 0;
+    display: none;
+  }
+
+  .product-tabs__content.is-active {
+    display: block;
+  }
+
+  .product-tabs__content p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+  }
+
+  /* Shipping info */
+  .shipping-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+
+  .shipping-info__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .shipping-info__item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-success);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .product-page {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .product-gallery {
+      position: static;
+    }
+
+    .product-info__title { font-size: 1.5rem; }
+    .product-info__price { font-size: 1.5rem; }
+  }
+</style>
+
+<section class="section-padding">
+  <div class="page-width">
+    <div class="product-page">
+      <!-- Image Gallery -->
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape }}" id="main-product-image">
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {% endif %}
+        </div>
+
+        {% if product.images.size > 1 %}
+          <div class="product-gallery__thumbs">
+            {% for image in product.images %}
+              <button class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}" data-image-url="{{ image | image_url: width: 800 }}">
+                <img src="{{ image | image_url: width: 150 }}" alt="{{ image.alt | escape }}">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        {% if product.type != blank %}
+          <span class="product-info__tcg">{{ product.type }}</span>
+        {% endif %}
+
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        <div class="product-info__meta">
+          {% if product.vendor != blank %}
+            <span class="product-info__set">{{ product.vendor }}</span>
+          {% endif %}
+
+          {% for tag in product.tags %}
+            {% if tag contains 'rarity:' %}
+              <span class="product-info__rarity">{{ tag | remove: 'rarity:' | capitalize }}</span>
+            {% endif %}
+            {% if tag contains 'condition:' %}
+              <span class="condition-tag condition-tag--{{ tag | remove: 'condition:' }}">{{ tag | remove: 'condition:' | replace: '-', ' ' | capitalize }}</span>
+            {% endif %}
+          {% endfor %}
+
+          {% if product.tags contains 'graded' %}
+            <span class="badge badge--graded">Graded</span>
+          {% endif %}
+        </div>
+
+        <div class="product-info__pricing">
+          <span class="product-info__price">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="product-info__compare">{{ product.compare_at_price | money }}</span>
+            {% assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+            <span class="product-info__save">Save {{ savings }}%</span>
+          {% endif %}
+        </div>
+
+        {% if product.variants.size > 1 %}
+          <div class="product-variants">
+            {% for option in product.options_with_values %}
+              <div class="variant-label">{{ option.name }}:</div>
+              <div class="variant-options">
+                {% for value in option.values %}
+                  <button class="variant-option" data-option="{{ option.name }}" data-value="{{ value }}">
+                    {{ value }}
+                  </button>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% form 'product', product %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          <div class="product-form__actions">
+            <div class="quantity-selector">
+              <button type="button" onclick="this.nextElementSibling.stepDown(); this.nextElementSibling.dispatchEvent(new Event('change'))">-</button>
+              <input type="number" name="quantity" value="1" min="1" max="{{ product.selected_or_first_available_variant.inventory_quantity | default: 99 }}">
+              <button type="button" onclick="this.previousElementSibling.stepUp(); this.previousElementSibling.dispatchEvent(new Event('change'))">+</button>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg" style="flex: 1;" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}
+                {% if product.tags contains 'preorder' %}
+                  Pre-Order Now
+                {% else %}
+                  Add to Cart
+                {% endif %}
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </div>
+        {% endform %}
+
+        <div class="shipping-info">
+          <div class="shipping-info__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span>Free UK shipping on orders over &pound;50</span>
+          </div>
+          <div class="shipping-info__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>100% Authentic Guaranteed</span>
+          </div>
+          <div class="shipping-info__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Secure checkout with SSL encryption</span>
+          </div>
+          <div class="shipping-info__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+            <span>Dispatched same day (order before 2pm)</span>
+          </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+          <div class="product-tabs__nav">
+            <button class="product-tabs__btn is-active" data-tab="description">Description</button>
+            <button class="product-tabs__btn" data-tab="details">Card Details</button>
+            <button class="product-tabs__btn" data-tab="shipping">Shipping</button>
+          </div>
+
+          <div class="product-tabs__content is-active" data-tab-content="description">
+            {{ product.description }}
+          </div>
+
+          <div class="product-tabs__content" data-tab-content="details">
+            <table style="width: 100%; font-size: 0.9rem;">
+              {% for tag in product.tags %}
+                {% if tag contains 'set:' %}
+                  <tr><td style="padding: 0.4rem 0; font-weight: 600;">Set</td><td>{{ tag | remove: 'set:' | replace: '-', ' ' | capitalize }}</td></tr>
+                {% endif %}
+                {% if tag contains 'rarity:' %}
+                  <tr><td style="padding: 0.4rem 0; font-weight: 600;">Rarity</td><td>{{ tag | remove: 'rarity:' | capitalize }}</td></tr>
+                {% endif %}
+                {% if tag contains 'condition:' %}
+                  <tr><td style="padding: 0.4rem 0; font-weight: 600;">Condition</td><td>{{ tag | remove: 'condition:' | replace: '-', ' ' | capitalize }}</td></tr>
+                {% endif %}
+                {% if tag contains 'number:' %}
+                  <tr><td style="padding: 0.4rem 0; font-weight: 600;">Card Number</td><td>{{ tag | remove: 'number:' }}</td></tr>
+                {% endif %}
+                {% if tag contains 'grade:' %}
+                  <tr><td style="padding: 0.4rem 0; font-weight: 600;">Grade</td><td>{{ tag | remove: 'grade:' }}</td></tr>
+                {% endif %}
+              {% endfor %}
+              <tr><td style="padding: 0.4rem 0; font-weight: 600;">SKU</td><td>{{ product.selected_or_first_available_variant.sku }}</td></tr>
+            </table>
+          </div>
+
+          <div class="product-tabs__content" data-tab-content="shipping">
+            <p><strong>UK Shipping:</strong></p>
+            <p>Standard (3-5 days): &pound;1.99<br>
+            First Class (1-2 days): &pound;2.99<br>
+            Next Day Tracked: &pound;4.99<br>
+            <strong>Free shipping on orders over &pound;50!</strong></p>
+            <p class="mt-2"><strong>International Shipping:</strong></p>
+            <p>Europe (5-10 days): &pound;5.99<br>
+            Rest of World (7-14 days): &pound;9.99</p>
+            <p class="mt-2">All singles are sent in penny sleeves + toploaders in a card mailer. Sealed products are securely packaged with bubble wrap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Image gallery
+  document.querySelectorAll('.product-gallery__thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      document.querySelector('.product-gallery__thumb.is-active')?.classList.remove('is-active');
+      thumb.classList.add('is-active');
+      document.getElementById('main-product-image').src = thumb.dataset.imageUrl;
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.product-tabs__btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.product-tabs__btn.is-active')?.classList.remove('is-active');
+      document.querySelector('.product-tabs__content.is-active')?.classList.remove('is-active');
+      btn.classList.add('is-active');
+      document.querySelector(`[data-tab-content="${btn.dataset.tab}"]`)?.classList.add('is-active');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Template",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_shipping_info",
+      "label": "Show Shipping Info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_details",
+      "label": "Show Card Details Tab",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+{% comment %} New Arrivals Section {% endcomment %}
+
+<style>
+  .arrivals-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .arrivals-tab {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 50px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+
+  .arrivals-tab:hover,
+  .arrivals-tab.is-active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+</style>
+
+<section class="section-padding" style="background: var(--color-bg-alt);">
+  <div class="page-width">
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <a href="/collections/new-arrivals" class="section-header__link">View All &rarr;</a>
+    </div>
+
+    {% if section.settings.show_tabs %}
+      <div class="arrivals-tabs">
+        <button class="arrivals-tab is-active" data-tab="all">All</button>
+        <button class="arrivals-tab" data-tab="pokemon">Pokemon</button>
+        <button class="arrivals-tab" data-tab="yugioh">Yu-Gi-Oh!</button>
+        <button class="arrivals-tab" data-tab="mtg">MTG</button>
+        <button class="arrivals-tab" data-tab="singles">Singles</button>
+        <button class="arrivals-tab" data-tab="sealed">Sealed</button>
+      </div>
+    {% endif %}
+
+    <div class="grid grid--5">
+      {% assign new_collection = section.settings.collection %}
+      {% if new_collection %}
+        {% for product in new_collection.products limit: section.settings.limit %}
+          {% render 'product-card', product: product, show_badge_new: true %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..10) %}
+          {% render 'product-card-placeholder' %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "New Arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tabs",
+      "label": "Show Filter Tabs",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals"
+    }
+  ]
+}
+{% endschema %}

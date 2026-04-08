@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_primary": "#1a1a2e",
+    "color_secondary": "#e94560",
+    "color_bg": "#f8f9fa",
+    "currency_format": "money",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "store_name": "TCG Store",
+          "announcement_text": "Free UK shipping on orders over £50 | Same-day dispatch before 2pm"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "store_name": "TCG Store",
+          "description": "Your trusted source for Pokemon, Yu-Gi-Oh!, Magic: The Gathering and more. Singles, sealed products, graded cards and accessories shipped fast across the UK."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "subtitle": "Your #1 Trading Card Destination",
+        "title": "Collect. Trade. Battle.",
+        "description": "<p>Pokemon, Yu-Gi-Oh!, Magic: The Gathering and more. Singles, sealed products, graded cards and accessories all under one roof.</p>",
+        "button_text": "Shop Now",
+        "button_url": "/collections",
+        "button_text_2": "New Arrivals",
+        "button_url_2": "/collections/new-arrivals",
+        "show_stats": true
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "settings": {}
+    },
+    "categories": {
+      "type": "featured-collections",
+      "settings": {
+        "title": "Shop by TCG"
+      },
+      "blocks": {
+        "pokemon": {
+          "type": "category",
+          "settings": { "title": "Pokemon" }
+        },
+        "yugioh": {
+          "type": "category",
+          "settings": { "title": "Yu-Gi-Oh!" }
+        },
+        "mtg": {
+          "type": "category",
+          "settings": { "title": "Magic: The Gathering" }
+        },
+        "one-piece": {
+          "type": "category",
+          "settings": { "title": "One Piece" }
+        }
+      },
+      "block_order": ["pokemon", "yugioh", "mtg", "one-piece"]
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Featured Products",
+        "limit": 10
+      }
+    },
+    "new-arrivals": {
+      "type": "new-arrivals",
+      "settings": {
+        "title": "New Arrivals",
+        "limit": 10,
+        "show_tabs": true
+      }
+    },
+    "pre-orders": {
+      "type": "pre-orders",
+      "settings": {
+        "title": "Pre-Orders",
+        "limit": 4,
+        "show_banner": true,
+        "banner_title": "Upcoming Release",
+        "banner_description": "Secure your order now — limited allocation available!"
+      }
+    },
+    "grading": {
+      "type": "grading-guide",
+      "settings": {
+        "title": "Grading Guide",
+        "description": "All our graded cards are professionally authenticated and graded by industry-leading companies. Each card comes with a tamper-proof case and certificate of authenticity.",
+        "button_text": "Shop Graded Cards"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust-badges",
+    "categories",
+    "featured",
+    "new-arrivals",
+    "pre-orders",
+    "grading"
+  ]
+}

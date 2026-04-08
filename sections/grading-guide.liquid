@@ -1,0 +1,202 @@
+{% comment %} Grading Guide Section {% endcomment %}
+
+<style>
+  .grading-section {
+    background: var(--color-bg-alt);
+  }
+
+  .grading-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .grading-info h3 {
+    margin-bottom: 1rem;
+  }
+
+  .grading-info p {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .grading-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .grade-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    transition: transform var(--transition);
+  }
+
+  .grade-row:hover {
+    transform: translateX(4px);
+  }
+
+  .grade-score {
+    font-size: 1.25rem;
+    font-weight: 800;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  .grade-score--gem { color: #ffd700; }
+  .grade-score--mint { color: #28a745; }
+  .grade-score--near-mint { color: #17a2b8; }
+  .grade-score--excellent { color: #fd7e14; }
+  .grade-score--good { color: #6c757d; }
+
+  .grade-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .grade-desc {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-left: auto;
+  }
+
+  .grade-bar {
+    width: 80px;
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-left: auto;
+  }
+
+  .grade-bar__fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--color-secondary);
+  }
+
+  .grading-companies {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .grading-company {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .grading-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>
+
+<section class="grading-section section-padding">
+  <div class="page-width">
+    <div class="grading-grid">
+      <div class="grading-info">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        <p class="mt-2">{{ section.settings.description }}</p>
+
+        <a href="{{ section.settings.button_url | default: '/collections/graded-cards' }}" class="btn btn--primary">
+          {{ section.settings.button_text | default: 'Shop Graded Cards' }}
+        </a>
+
+        <div class="grading-companies">
+          <div class="grading-company">
+            <strong>PSA</strong> Certified
+          </div>
+          <div class="grading-company">
+            <strong>CGC</strong> Certified
+          </div>
+          <div class="grading-company">
+            <strong>BGS</strong> Certified
+          </div>
+        </div>
+      </div>
+
+      <div class="grading-scale">
+        <div class="grade-row">
+          <span class="grade-score grade-score--gem">10</span>
+          <span class="grade-name">Gem Mint</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 100%"></div></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-score grade-score--mint">9</span>
+          <span class="grade-name">Mint</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 90%"></div></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-score grade-score--near-mint">8</span>
+          <span class="grade-name">Near Mint-Mint</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 80%"></div></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-score grade-score--excellent">7</span>
+          <span class="grade-name">Near Mint</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 70%"></div></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-score grade-score--good">6</span>
+          <span class="grade-name">Excellent-Near Mint</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 60%"></div></div>
+        </div>
+        <div class="grade-row">
+          <span class="grade-score grade-score--good">5</span>
+          <span class="grade-name">Excellent</span>
+          <div class="grade-bar"><div class="grade-bar__fill" style="width: 50%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Grading Guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Grading Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "All our graded cards are professionally authenticated and graded by industry-leading companies. Each card comes with a tamper-proof case and certificate of authenticity."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Graded Cards"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grading Guide"
+    }
+  ]
+}
+{% endschema %}

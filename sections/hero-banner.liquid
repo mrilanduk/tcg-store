@@ -1,0 +1,211 @@
+{% comment %} Hero Banner Section {% endcomment %}
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--color-primary);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(26,26,46,0.9) 0%, rgba(15,52,96,0.7) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+  }
+
+  .hero__subtitle {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .hero__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__description {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .hero__stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .hero__stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { min-height: 400px; }
+    .hero__title { font-size: 2.25rem; }
+    .hero__stats { gap: 1.5rem; }
+    .hero__stat-value { font-size: 1.25rem; }
+  }
+</style>
+
+<section class="hero section-padding">
+  {% if section.settings.background_image %}
+    <div class="hero__bg">
+      <img src="{{ section.settings.background_image | image_url: width: 1920 }}" alt="" loading="eager">
+    </div>
+  {% endif %}
+  <div class="hero__overlay"></div>
+
+  <div class="page-width">
+    <div class="hero__content">
+      {% if section.settings.subtitle != blank %}
+        <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+
+      <h1 class="hero__title">{{ section.settings.title }}</h1>
+
+      {% if section.settings.description != blank %}
+        <p class="hero__description">{{ section.settings.description }}</p>
+      {% endif %}
+
+      <div class="hero__actions">
+        {% if section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_url }}" class="btn btn--primary btn--lg">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+        {% if section.settings.button_text_2 != blank %}
+          <a href="{{ section.settings.button_url_2 }}" class="btn btn--outline btn--lg" style="border-color: #fff; color: #fff;">
+            {{ section.settings.button_text_2 }}
+          </a>
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_stats %}
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-value">10,000+</div>
+            <div class="hero__stat-label">Cards in stock</div>
+          </div>
+          <div>
+            <div class="hero__stat-value">Next Day</div>
+            <div class="hero__stat-label">UK Delivery</div>
+          </div>
+          <div>
+            <div class="hero__stat-value">100%</div>
+            <div class="hero__stat-label">Authentic</div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Your #1 Trading Card Destination"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Collect. Trade. Battle."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Pokemon, Yu-Gi-Oh!, Magic: The Gathering and more. Singles, sealed products, graded cards and accessories all under one roof.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Second Button Text",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "button_url_2",
+      "label": "Second Button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Stats Bar",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

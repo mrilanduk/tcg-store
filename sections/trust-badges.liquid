@@ -1,0 +1,112 @@
+{% comment %} Trust Badges Section {% endcomment %}
+
+<style>
+  .trust-badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .trust-badge__icon {
+    width: 48px;
+    height: 48px;
+    background: var(--color-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .trust-badge__icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary);
+  }
+
+  .trust-badge__title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .trust-badge__desc {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 1024px) {
+    .trust-badges { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .trust-badges { grid-template-columns: 1fr; }
+  }
+</style>
+
+<section class="section-padding--sm">
+  <div class="page-width">
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <div class="trust-badge__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div>
+          <div class="trust-badge__title">Free UK Shipping</div>
+          <div class="trust-badge__desc">On orders over &pound;50</div>
+        </div>
+      </div>
+
+      <div class="trust-badge">
+        <div class="trust-badge__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="trust-badge__title">100% Authentic</div>
+          <div class="trust-badge__desc">Genuine products guaranteed</div>
+        </div>
+      </div>
+
+      <div class="trust-badge">
+        <div class="trust-badge__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <div>
+          <div class="trust-badge__title">Secure Checkout</div>
+          <div class="trust-badge__desc">SSL encrypted payments</div>
+        </div>
+      </div>
+
+      <div class="trust-badge">
+        <div class="trust-badge__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m7.5 4.27 9 5.15"/></svg>
+        </div>
+        <div>
+          <div class="trust-badge__title">Same Day Dispatch</div>
+          <div class="trust-badge__desc">Order before 2pm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "presets": [
+    {
+      "name": "Trust Badges"
+    }
+  ]
+}
+{% endschema %}

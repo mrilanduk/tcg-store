@@ -1,0 +1,102 @@
+{% comment %}
+  Product Card Snippet
+  Usage: {% render 'product-card', product: product, show_badge_new: false, show_badge_preorder: false %}
+{% endcomment %}
+
+<div class="product-card">
+  <div class="product-card__badges">
+    {% if show_badge_new %}
+      <span class="badge badge--new">New</span>
+    {% endif %}
+    {% if show_badge_preorder or product.tags contains 'preorder' %}
+      <span class="badge badge--preorder">Pre-Order</span>
+    {% endif %}
+    {% if product.compare_at_price > product.price %}
+      {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+      <span class="badge badge--sale">-{{ discount }}%</span>
+    {% endif %}
+    {% if product.tags contains 'graded' %}
+      <span class="badge badge--graded">Graded</span>
+    {% endif %}
+    {% for tag in product.tags %}
+      {% if tag == 'tcg:pokemon' %}
+        <span class="badge badge--pokemon">Pokemon</span>
+      {% elsif tag == 'tcg:yugioh' %}
+        <span class="badge badge--yugioh">Yu-Gi-Oh!</span>
+      {% elsif tag == 'tcg:mtg' %}
+        <span class="badge badge--mtg">MTG</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="product-card__image-wrapper">
+    {% if product.featured_image %}
+      <a href="{{ product.url }}">
+        <img
+          src="{{ product.featured_image | image_url: width: 400 }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          loading="lazy"
+          width="400"
+          height="533"
+        >
+      </a>
+    {% else %}
+      <a href="{{ product.url }}">
+        {{ 'product-1' | placeholder_svg_tag }}
+      </a>
+    {% endif %}
+
+    {% if product.available %}
+      <div class="product-card__quick-add">
+        <button class="btn btn--primary" onclick="window.cart.addItem({{ product.selected_or_first_available_variant.id }})">
+          {% if product.tags contains 'preorder' %}
+            Pre-Order
+          {% else %}
+            Quick Add
+          {% endif %}
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-card__info">
+    {% if product.type != blank %}
+      <div class="product-card__tcg">{{ product.type }}</div>
+    {% endif %}
+
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    <div class="product-card__meta">
+      {% if product.vendor != blank %}
+        <span class="product-card__set">{{ product.vendor }}</span>
+      {% endif %}
+      {% for tag in product.tags %}
+        {% if tag contains 'rarity:' %}
+          <span class="product-card__rarity">{{ tag | remove: 'rarity:' | capitalize }}</span>
+        {% endif %}
+        {% if tag contains 'condition:' %}
+          <span class="condition-tag condition-tag--{{ tag | remove: 'condition:' }}">{{ tag | remove: 'condition:' | replace: '-', ' ' | capitalize }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="product-card__pricing">
+      <span class="product-card__price">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__compare-price">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.available %}
+      {% if product.selected_or_first_available_variant.inventory_quantity <= 3 and product.selected_or_first_available_variant.inventory_quantity > 0 %}
+        <div class="product-card__stock product-card__stock--low">
+          Only {{ product.selected_or_first_available_variant.inventory_quantity }} left!
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="product-card__stock product-card__stock--out">Sold Out</div>
+    {% endif %}
+  </div>
+</div>

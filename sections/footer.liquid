@@ -1,0 +1,300 @@
+{% comment %} Footer Section {% endcomment %}
+
+<style>
+  .footer {
+    background: var(--color-primary);
+    color: rgba(255,255,255,0.75);
+    padding: 4rem 0 0;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer__brand-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-top: 1rem;
+    max-width: 300px;
+  }
+
+  .footer__title {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer__link {
+    font-size: 0.85rem;
+    transition: color var(--transition);
+  }
+
+  .footer__link:hover {
+    color: #fff;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .footer__social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transition: background var(--transition);
+  }
+
+  .footer__social a:hover {
+    background: var(--color-secondary);
+  }
+
+  .footer__social svg {
+    width: 16px;
+    height: 16px;
+    color: #fff;
+  }
+
+  .footer__newsletter {
+    margin-top: 1.5rem;
+  }
+
+  .footer__newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .footer__newsletter-form input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 0.85rem;
+  }
+
+  .footer__newsletter-form input::placeholder {
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer__newsletter-form button {
+    padding: 0.6rem 1.25rem;
+    background: var(--color-secondary);
+    color: #fff;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background var(--transition);
+  }
+
+  .footer__newsletter-form button:hover {
+    background: #d63851;
+  }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer__copyright {
+    font-size: 0.8rem;
+  }
+
+  .footer__payment {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .footer__payment-icon {
+    background: rgba(255,255,255,0.1);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__grid">
+      <div>
+        <a href="/" class="header__logo" style="font-size: 1.5rem; color: #fff;">
+          {{ section.settings.store_name | default: shop.name }}<span style="color: var(--color-secondary);">.</span>
+        </a>
+        <p class="footer__brand-desc">{{ section.settings.description }}</p>
+
+        <div class="footer__social">
+          {% if section.settings.social_instagram != blank %}
+            <a href="{{ section.settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="5"/><path d="M17.5 6.5h.01"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_tiktok != blank %}
+            <a href="{{ section.settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.35 6.35 0 003.14 15.2a6.35 6.35 0 007.04 6.31 6.35 6.35 0 005.67-6.32V9.08a8.2 8.2 0 004.74 1.5V7.13a4.85 4.85 0 01-1-.44z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_facebook != blank %}
+            <a href="{{ section.settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_twitter != blank %}
+            <a href="{{ section.settings.social_twitter }}" aria-label="X / Twitter" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_youtube != blank %}
+            <a href="{{ section.settings.social_youtube }}" aria-label="YouTube" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"/></svg>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="footer__newsletter">
+          <p style="font-size: 0.85rem; margin-bottom: 0.5rem; color: #fff; font-weight: 600;">Get 10% off your first order</p>
+          {% form 'customer' %}
+            <div class="footer__newsletter-form">
+              <input type="email" name="contact[email]" placeholder="Enter your email" required>
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <button type="submit">Subscribe</button>
+            </div>
+          {% endform %}
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Shop</h4>
+        <div class="footer__links">
+          <a href="/collections/pokemon" class="footer__link">Pokemon</a>
+          <a href="/collections/yugioh" class="footer__link">Yu-Gi-Oh!</a>
+          <a href="/collections/magic-the-gathering" class="footer__link">Magic: The Gathering</a>
+          <a href="/collections/singles" class="footer__link">Singles</a>
+          <a href="/collections/sealed-products" class="footer__link">Sealed Products</a>
+          <a href="/collections/graded-cards" class="footer__link">Graded Cards</a>
+          <a href="/collections/pre-orders" class="footer__link">Pre-Orders</a>
+          <a href="/collections/accessories" class="footer__link">Accessories</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Help</h4>
+        <div class="footer__links">
+          <a href="/pages/contact" class="footer__link">Contact Us</a>
+          <a href="/pages/faq" class="footer__link">FAQ</a>
+          <a href="/pages/shipping" class="footer__link">Shipping Info</a>
+          <a href="/pages/returns" class="footer__link">Returns & Refunds</a>
+          <a href="/pages/grading-guide" class="footer__link">Grading Guide</a>
+          <a href="/pages/authenticity" class="footer__link">Authenticity Guarantee</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Legal</h4>
+        <div class="footer__links">
+          <a href="/policies/privacy-policy" class="footer__link">Privacy Policy</a>
+          <a href="/policies/terms-of-service" class="footer__link">Terms of Service</a>
+          <a href="/policies/refund-policy" class="footer__link">Refund Policy</a>
+          <a href="/policies/shipping-policy" class="footer__link">Shipping Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+      <div class="footer__payment">
+        <span class="footer__payment-icon">VISA</span>
+        <span class="footer__payment-icon">MC</span>
+        <span class="footer__payment-icon">AMEX</span>
+        <span class="footer__payment-icon">PAYPAL</span>
+        <span class="footer__payment-icon">KLARNA</span>
+        <span class="footer__payment-icon">APPLE PAY</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% render 'cart-drawer' %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "store_name",
+      "label": "Store Name",
+      "default": "TCG Store"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Store Description",
+      "default": "Your trusted source for Pokemon, Yu-Gi-Oh!, Magic: The Gathering and more. Singles, sealed products, graded cards and accessories shipped fast across the UK."
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter",
+      "label": "X / Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube URL"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+{% comment %} Featured Products Section {% endcomment %}
+
+<section class="section-padding">
+  <div class="page-width">
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      {% if section.settings.collection %}
+        <a href="{{ section.settings.collection.url }}" class="section-header__link">View All &rarr;</a>
+      {% endif %}
+    </div>
+
+    <div class="grid grid--5" id="featured-grid">
+      {% assign featured_collection = section.settings.collection %}
+      {% if featured_collection %}
+        {% for product in featured_collection.products limit: section.settings.limit %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..5) %}
+          {% render 'product-card-placeholder' %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

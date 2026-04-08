@@ -1,0 +1,149 @@
+{% comment %} Featured Collections / TCG Categories {% endcomment %}
+
+<style>
+  .tcg-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tcg-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-primary);
+    transition: transform var(--transition);
+  }
+
+  .tcg-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .tcg-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .tcg-card:hover .tcg-card__image {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+
+  .tcg-card__content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+
+  .tcg-card__title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .tcg-card__count {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+  }
+
+  .tcg-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    transition: gap var(--transition);
+  }
+
+  .tcg-card:hover .tcg-card__cta {
+    gap: 0.75rem;
+  }
+</style>
+
+<section class="section-padding">
+  <div class="page-width">
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <a href="/collections" class="section-header__link">View All &rarr;</a>
+    </div>
+
+    <div class="tcg-categories">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.collection.url | default: '/collections' }}" class="tcg-card" {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}" class="tcg-card__image" loading="lazy">
+          {% endif %}
+          <div class="tcg-card__content">
+            <h3 class="tcg-card__title">{{ block.settings.title }}</h3>
+            {% if block.settings.collection %}
+              <span class="tcg-card__count">{{ block.settings.collection.products_count }} products</span>
+            {% endif %}
+            <span class="tcg-card__cta">Shop Now &rarr;</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TCG Categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop by TCG"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pokemon"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TCG Categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Pokemon" } },
+        { "type": "category", "settings": { "title": "Yu-Gi-Oh!" } },
+        { "type": "category", "settings": { "title": "Magic: The Gathering" } },
+        { "type": "category", "settings": { "title": "One Piece" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

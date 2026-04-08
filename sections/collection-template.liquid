@@ -1,0 +1,402 @@
+{% comment %} Collection Template Section with Filters {% endcomment %}
+
+<style>
+  .collection-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2rem;
+  }
+
+  /* Sidebar Filters */
+  .collection-filters {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+    max-height: calc(100vh - var(--header-height) - 2rem);
+    overflow-y: auto;
+  }
+
+  .filter-group {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .filter-group__title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .filter-group__options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.25rem 0;
+  }
+
+  .filter-option input[type="checkbox"] {
+    accent-color: var(--color-secondary);
+    width: 16px;
+    height: 16px;
+  }
+
+  .filter-option__count {
+    margin-left: auto;
+    color: var(--color-text-light);
+    font-size: 0.75rem;
+  }
+
+  .price-range {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .price-range input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+  }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .active-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50px;
+  }
+
+  .active-filter__remove {
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
+  .active-filter__remove:hover { opacity: 1; }
+
+  /* Collection Header */
+  .collection-header {
+    margin-bottom: 2rem;
+  }
+
+  .collection-header__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .collection-header__description {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    max-width: 600px;
+  }
+
+  .collection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .collection-toolbar__count {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+  }
+
+  .collection-toolbar__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .collection-toolbar__sort label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .collection-toolbar__sort select {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    background: #fff;
+  }
+
+  .collection-toolbar__view {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .collection-toolbar__view button {
+    padding: 0.4rem;
+    border-radius: 4px;
+    color: var(--color-text-light);
+  }
+
+  .collection-toolbar__view button.is-active {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 3rem;
+  }
+
+  .pagination__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--color-border);
+    transition: all var(--transition);
+  }
+
+  .pagination__link:hover,
+  .pagination__link.is-active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+
+  @media (max-width: 1024px) {
+    .collection-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .collection-filters {
+      position: static;
+      max-height: none;
+    }
+  }
+</style>
+
+<section class="section-padding">
+  <div class="page-width">
+    <div class="collection-header">
+      <h1 class="collection-header__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-header__description">{{ collection.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="collection-layout">
+      <!-- Sidebar Filters -->
+      <aside class="collection-filters">
+        <form class="filter-form">
+          <!-- TCG Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">
+              TCG Game
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </div>
+            <div class="filter-group__options">
+              {% for tag in collection.all_tags %}
+                {% if tag contains 'tcg:' %}
+                  <label class="filter-option">
+                    <input type="checkbox" name="filter.tag" value="{{ tag }}">
+                    {{ tag | remove: 'tcg:' }}
+                  </label>
+                {% endif %}
+              {% endfor %}
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="tcg:pokemon"> Pokemon</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="tcg:yugioh"> Yu-Gi-Oh!</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="tcg:mtg"> Magic: The Gathering</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="tcg:one-piece"> One Piece</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="tcg:digimon"> Digimon</label>
+            </div>
+          </div>
+
+          <!-- Product Type Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">
+              Product Type
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </div>
+            <div class="filter-group__options">
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="Single"> Singles</label>
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="Booster Box"> Booster Boxes</label>
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="ETB"> Elite Trainer Boxes</label>
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="Booster Pack"> Booster Packs</label>
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="Tin"> Tins</label>
+              <label class="filter-option"><input type="checkbox" name="filter.type" value="Accessory"> Accessories</label>
+            </div>
+          </div>
+
+          <!-- Rarity Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">
+              Rarity
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </div>
+            <div class="filter-group__options">
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:common"> Common</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:uncommon"> Uncommon</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:rare"> Rare</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:holo"> Holo Rare</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:ultra"> Ultra Rare</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="rarity:secret"> Secret Rare</label>
+            </div>
+          </div>
+
+          <!-- Condition Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">
+              Condition
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </div>
+            <div class="filter-group__options">
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="condition:mint"> Mint</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="condition:near-mint"> Near Mint</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="condition:excellent"> Excellent</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="condition:good"> Good</label>
+              <label class="filter-option"><input type="checkbox" name="filter.tag" value="condition:played"> Played</label>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">Price Range</div>
+            <div class="price-range">
+              <input type="number" name="filter.price.min" placeholder="Min" min="0" step="0.01">
+              <span>&mdash;</span>
+              <input type="number" name="filter.price.max" placeholder="Max" min="0" step="0.01">
+            </div>
+          </div>
+
+          <!-- Set/Expansion Filter -->
+          <div class="filter-group">
+            <div class="filter-group__title">
+              Set / Expansion
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </div>
+            <div class="filter-group__options" style="max-height: 200px; overflow-y: auto;">
+              {% for tag in collection.all_tags %}
+                {% if tag contains 'set:' %}
+                  <label class="filter-option">
+                    <input type="checkbox" name="filter.tag" value="{{ tag }}">
+                    {{ tag | remove: 'set:' | replace: '-', ' ' | capitalize }}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--outline btn--full" onclick="this.form.reset(); window.location = window.location.pathname;">
+            Clear All Filters
+          </button>
+        </form>
+      </aside>
+
+      <!-- Product Grid -->
+      <div>
+        <div class="collection-toolbar">
+          <span class="collection-toolbar__count">{{ collection.products_count }} products</span>
+
+          <div class="collection-toolbar__sort">
+            <label for="sort-by">Sort by:</label>
+            <select id="sort-by" onchange="window.location = '?sort_by=' + this.value">
+              <option value="best-selling">Best Selling</option>
+              <option value="title-ascending">A-Z</option>
+              <option value="title-descending">Z-A</option>
+              <option value="price-ascending">Price: Low to High</option>
+              <option value="price-descending">Price: High to Low</option>
+              <option value="created-descending">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid--4" id="product-grid">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% else %}
+            <p>No products found. Try adjusting your filters.</p>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" class="pagination__link">&laquo;</a>
+            {% endif %}
+
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>
+              {% else %}
+                <span class="pagination__link is-active">{{ part.title }}</span>
+              {% endif %}
+            {% endfor %}
+
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" class="pagination__link">&raquo;</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Template",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "Grid Columns",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    }
+  ]
+}
+{% endschema %}

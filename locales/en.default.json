@@ -1,0 +1,45 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search cards, sets, products...",
+      "no_results": "No results found for \"{{ terms }}\""
+    },
+    "cart": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "continue": "Continue Shopping"
+    },
+    "products": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "pre_order": "Pre-Order Now",
+      "quick_add": "Quick Add"
+    }
+  },
+  "products": {
+    "product": {
+      "description": "Description",
+      "card_details": "Card Details",
+      "shipping": "Shipping",
+      "quantity": "Quantity",
+      "sku": "SKU"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products found. Try adjusting your filters.",
+      "sort_by": "Sort by",
+      "products_count": "{{ count }} products"
+    },
+    "sorting": {
+      "best_selling": "Best Selling",
+      "a_z": "A-Z",
+      "z_a": "Z-A",
+      "price_low_high": "Price: Low to High",
+      "price_high_low": "Price: High to Low",
+      "newest": "Newest"
+    }
+  }
+}

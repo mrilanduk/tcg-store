@@ -1,0 +1,190 @@
+{% comment %} Pre-Orders Section {% endcomment %}
+
+<style>
+  .preorder-banner {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .preorder-banner__text {
+    color: #fff;
+  }
+
+  .preorder-banner__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .preorder-banner__desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+  }
+
+  .preorder-countdown {
+    display: flex;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .preorder-countdown__item {
+    background: rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    min-width: 60px;
+  }
+
+  .preorder-countdown__value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .preorder-countdown__label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .preorder-banner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+<section class="section-padding">
+  <div class="page-width">
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <a href="/collections/pre-orders" class="section-header__link">View All &rarr;</a>
+    </div>
+
+    {% if section.settings.show_banner %}
+      <div class="preorder-banner">
+        <div class="preorder-banner__text">
+          <div class="preorder-banner__title">{{ section.settings.banner_title }}</div>
+          <div class="preorder-banner__desc">{{ section.settings.banner_description }}</div>
+        </div>
+        {% if section.settings.countdown_date != blank %}
+          <div class="preorder-countdown" data-countdown="{{ section.settings.countdown_date }}">
+            <div class="preorder-countdown__item">
+              <div class="preorder-countdown__value" data-days>--</div>
+              <div class="preorder-countdown__label">Days</div>
+            </div>
+            <div class="preorder-countdown__item">
+              <div class="preorder-countdown__value" data-hours>--</div>
+              <div class="preorder-countdown__label">Hours</div>
+            </div>
+            <div class="preorder-countdown__item">
+              <div class="preorder-countdown__value" data-mins>--</div>
+              <div class="preorder-countdown__label">Mins</div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="grid grid--4">
+      {% assign preorder_collection = section.settings.collection %}
+      {% if preorder_collection %}
+        {% for product in preorder_collection.products limit: section.settings.limit %}
+          {% render 'product-card', product: product, show_badge_preorder: true %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..4) %}
+          {% render 'product-card-placeholder' %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const countdown = document.querySelector('[data-countdown]');
+    if (!countdown) return;
+
+    const target = new Date(countdown.dataset.countdown).getTime();
+
+    setInterval(() => {
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) return;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      countdown.querySelector('[data-days]').textContent = days;
+      countdown.querySelector('[data-hours]').textContent = hours;
+      countdown.querySelector('[data-mins]').textContent = mins;
+    }, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Pre-Orders",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Pre-Orders"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Pre-Order Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show Banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "Banner Title",
+      "default": "Upcoming Release"
+    },
+    {
+      "type": "text",
+      "id": "banner_description",
+      "label": "Banner Description",
+      "default": "Secure your order now — limited allocation available!"
+    },
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Countdown Date (YYYY-MM-DD)",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pre-Orders"
+    }
+  ]
+}
+{% endschema %}
